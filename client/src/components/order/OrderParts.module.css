@@ -1,0 +1,53 @@
+/* "Priority queue · within 24 hrs" is set smaller in the mobile frame. */
+@media (max-width: 959.98px) {
+  .small dd {
+    font-size: 12px;
+  }
+}
+
+.timeline {
+  display: grid;
+  gap: 14px;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-text-faint);
+  font-size: 15px;
+}
+
+.marker {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-surface);
+}
+
+.done {
+  color: var(--color-text);
+}
+
+.done .marker {
+  border-color: var(--color-success);
+  background: var(--color-success);
+}
+
+.current {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.current .marker {
+  border-color: var(--gold);
+  background: var(--gold);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold) 25%, transparent);
+}
+
+.closed .marker {
+  border-color: var(--color-danger);
+  background: var(--color-danger);
+}

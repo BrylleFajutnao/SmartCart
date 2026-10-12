@@ -1,0 +1,135 @@
+/*
+ * SmartCart design tokens, taken from the Figma file:
+ *   Smartcart/Navy #1F2A44, Smartcart/Soft Gold #C6A75E (named styles), palette swatch #E8DCC8,
+ *   the rest sampled from the screens. Mobile frames are 440px wide, desktop frames 1440px.
+ * Components use the semantic names (--color-*), never the raw palette, so dark mode only has
+ * to redefine the semantic layer.
+ */
+:root {
+  /* Palette */
+  --navy: #1f2a44;
+  --navy-600: #2b3a5e;
+  --gold: #c6a75e;
+  --beige: #e8dcc8;
+  --beige-50: #f7f3ec;
+  --beige-100: #f3ede3;
+  --beige-200: #eee5cf;
+  --sand: #e5dac0;
+  --linen: #f2efea;
+  --blue-50: #eff6ff;
+  --blue-100: #dbeafe;
+  --blue-200: #bfdbfe;
+  --blue-900: #1e3a8a;
+  --green: #2e9e6b;
+  --green-100: #d5e3d7;
+  --red: #c0392b;
+  --red-200: #e09c95;
+  --sale-red: #e71a1e;
+  --slate: #636b81;
+  --gray-100: #eeeeee;
+
+  /* Semantic: light, mobile first (white pages, beige accents) */
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-warm: var(--beige-50);
+  --color-surface-selected: var(--beige-100);
+  --color-border: var(--beige);
+  --color-input-border: var(--beige);
+  --color-soft: var(--beige);
+  --color-tint: var(--beige-200);
+  --color-placeholder: var(--beige);
+  --color-placeholder-text: #848386;
+  --color-media: var(--blue-50);
+  --color-text: var(--navy);
+  --color-text-muted: #636a7d;
+  --color-text-soft: #797f8f;
+  --color-text-faint: #8f94a1;
+  --color-primary: var(--navy);
+  --color-primary-hover: var(--navy-600);
+  --color-on-primary: #ffffff;
+  --color-accent: var(--gold);
+  --color-on-accent: var(--navy);
+  --color-info-bg: var(--blue-100);
+  --color-info-text: var(--blue-900);
+  --color-success: var(--green);
+  --color-success-bg: var(--green-100);
+  --color-danger: var(--red);
+  --color-danger-border: var(--red-200);
+  --color-nav-bg: var(--navy);
+  --color-nav-text: #c9cfdd;
+  --color-total: var(--navy);
+  --color-icon-button: var(--beige);
+  --color-focus: #2563eb;
+  --shadow-card: 0 1px 2px rgb(31 42 68 / 0.06), 0 4px 16px rgb(31 42 68 / 0.06);
+
+  /* Shape */
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  /* Type */
+  --font-sans: 'Inter Variable', Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-home: Arial, 'Helvetica Neue', Helvetica, 'Liberation Sans', sans-serif;
+  --font-serif: 'Times New Roman', Times, 'Liberation Serif', serif;
+
+  /* Layout */
+  --page-gutter: 24px;
+  --container: 1200px;
+  --container-wide: 1540px;
+  --navbar-height: 72px;
+  --tabbar-height: 64px;
+  --bottom-bar-height: 96px;
+
+  color-scheme: light;
+}
+
+/* Desktop frames: linen pages, white cards with blue outlines. */
+@media (min-width: 960px) {
+  :root {
+    --color-bg: var(--linen);
+    --color-border: var(--blue-200);
+    --color-input-border: var(--blue-200);
+    --color-placeholder: var(--blue-100);
+    --color-placeholder-text: #7d8aa1;
+    --color-media: var(--blue-100);
+    --color-tint: var(--sand);
+    --color-surface-selected: var(--blue-100);
+    --color-total: var(--blue-900);
+    --radius-lg: 18px;
+  }
+}
+
+/* Dark mode (Profile > Dark mode). */
+:root[data-theme='dark'] {
+  --color-bg: #0f1524;
+  --color-surface: #182039;
+  --color-surface-warm: #1d2643;
+  --color-surface-selected: #26304f;
+  --color-border: #2d395c;
+  --color-input-border: #3a4770;
+  --color-soft: #2a3556;
+  --color-tint: #2e3758;
+  --color-placeholder: #26304f;
+  --color-placeholder-text: #96a0bb;
+  --color-media: #1d2745;
+  --color-text: #e8ecf5;
+  --color-text-muted: #aab3c8;
+  --color-text-soft: #98a2ba;
+  --color-text-faint: #7f89a3;
+  --color-primary: var(--gold);
+  --color-primary-hover: #d4b872;
+  --color-on-primary: var(--navy);
+  --color-info-bg: #1e2c55;
+  --color-info-text: #c7d7ff;
+  --color-success: #4cc28c;
+  --color-success-bg: #173a2c;
+  --color-danger: #ef7466;
+  --color-danger-border: #8a3a33;
+  --color-nav-bg: #0a1020;
+  --color-total: var(--color-text);
+  --color-icon-button: #2a3556;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4);
+  color-scheme: dark;
+}

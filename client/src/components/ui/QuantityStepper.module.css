@@ -1,0 +1,122 @@
+.stepper {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  color: var(--color-text);
+}
+
+.step {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+}
+
+.step:disabled {
+  color: var(--color-text-faint);
+  opacity: 0.6;
+}
+
+.value {
+  min-width: 2ch;
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Cart line: white pill on the warm card (mobile), outlined box (desktop). */
+.compact {
+  height: 25px;
+  padding: 0 4px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+}
+
+.compact .step {
+  width: 24px;
+  height: 25px;
+}
+
+.compact .value {
+  min-width: 22px;
+  font-size: 14px;
+}
+
+/* Product page: blue pill with round buttons (mobile), outlined box (desktop). */
+.large {
+  height: 52px;
+  padding: 8px;
+  gap: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-media);
+}
+
+.large .step {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+
+.large .minus {
+  background: var(--color-surface);
+}
+
+.large .plus {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.large .plus:disabled {
+  background: var(--color-text-faint);
+  color: var(--color-on-primary);
+}
+
+.large .value {
+  min-width: 24px;
+  font-size: 16px;
+}
+
+@media (min-width: 960px) {
+  .compact {
+    height: 38px;
+    padding: 0 6px;
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-sm);
+  }
+
+  .compact .step {
+    width: 28px;
+    height: 34px;
+  }
+
+  .compact .value {
+    font-size: 15px;
+  }
+
+  .large {
+    height: 54px;
+    gap: 14px;
+    padding: 0 14px;
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+  }
+
+  .large .minus,
+  .large .plus,
+  .large .plus:disabled {
+    background: none;
+    color: var(--color-text);
+  }
+
+  .large .step:disabled {
+    color: var(--color-text-faint);
+  }
+
+  .large .value {
+    font-size: 18px;
+    font-weight: 600;
+  }
+}

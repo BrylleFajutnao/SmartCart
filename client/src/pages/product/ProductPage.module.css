@@ -1,0 +1,162 @@
+.cartShortcut {
+  position: relative;
+}
+
+.cartBadge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  display: grid;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  place-items: center;
+  border-radius: var(--radius-pill);
+  background: var(--gold);
+  color: var(--navy);
+  font-size: 10px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.layout {
+  display: grid;
+  gap: 16px;
+}
+
+.media {
+  position: relative;
+  overflow: hidden;
+  height: 320px;
+  border-radius: 20px;
+  background: var(--color-media);
+}
+
+.badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+}
+
+.details {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+}
+
+.name {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+}
+
+.priceRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.stock {
+  justify-self: start;
+}
+
+.inCart {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: -6px;
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.inCart a {
+  color: var(--color-text);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.description {
+  display: grid;
+  gap: 8px;
+}
+
+.description h2 {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.description p {
+  color: #4c5569;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+:root[data-theme='dark'] .description p {
+  color: var(--color-text-muted);
+}
+
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+  color: #747987;
+  font-size: 13px;
+}
+
+.breadcrumb li + li::before {
+  margin-right: 8px;
+  content: '/';
+}
+
+.breadcrumb a:hover {
+  color: var(--color-text);
+  text-decoration: underline;
+}
+
+.quantityLabel {
+  margin-bottom: 20px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.addRow {
+  display: flex;
+  gap: 16px;
+}
+
+@media (min-width: 960px) {
+  .layout {
+    grid-template-columns: minmax(0, 560fr) minmax(0, 592fr);
+    gap: 48px;
+  }
+
+  .media {
+    height: auto;
+    aspect-ratio: 560 / 480;
+    border-radius: var(--radius-xl);
+  }
+
+  .badge {
+    top: 20px;
+    left: 20px;
+  }
+
+  .details {
+    gap: 20px;
+  }
+
+  .name {
+    font-size: 32px;
+  }
+
+  .description h2 {
+    font-size: 18px;
+  }
+
+  .description p {
+    font-size: 15px;
+  }
+}

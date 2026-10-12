@@ -1,0 +1,94 @@
+.sandbox {
+  margin-bottom: 16px;
+}
+
+.sandboxDesktop {
+  margin-bottom: 18px;
+}
+
+.columns {
+  display: grid;
+  gap: 16px;
+}
+
+.fields {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.fields:disabled {
+  opacity: 0.6;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.status {
+  margin-top: 12px;
+}
+
+.reserved {
+  margin-top: 10px;
+  color: var(--color-text-faint);
+  font-size: 12px;
+}
+
+.reserved time {
+  color: var(--color-text);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.amountDue {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+.amountDue strong {
+  color: var(--color-text);
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.error {
+  margin-top: 12px;
+}
+
+.summary {
+  align-self: start;
+}
+
+.cta {
+  margin-top: 16px;
+}
+
+.secure {
+  margin-top: 14px;
+  color: var(--color-text-faint);
+  font-size: 12px;
+}
+
+@media (min-width: 960px) {
+  .columns {
+    grid-template-columns: minmax(0, 788fr) minmax(300px, 380fr);
+    gap: 32px;
+  }
+
+  .fields {
+    gap: 14px;
+  }
+
+  .pair {
+    gap: 16px;
+  }
+}

@@ -1,0 +1,115 @@
+.columns {
+  display: grid;
+  gap: 16px;
+}
+
+.left {
+  display: grid;
+  align-content: start;
+  gap: 24px;
+}
+
+/* Mobile: no card around the user block, just the centred avatar (as in the frame). */
+.userCard {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.user {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 8px 0 8px;
+  text-align: center;
+}
+
+.avatar {
+  display: grid;
+  width: 80px;
+  height: 80px;
+  margin-bottom: 6px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--navy);
+  color: #ffffff;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.name {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.email {
+  color: var(--color-text-muted);
+  font-size: 13px;
+  word-break: break-all;
+}
+
+.stack {
+  display: grid;
+  gap: 12px;
+}
+
+.toggleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 14px;
+}
+
+.mobileLogout {
+  margin-top: 24px;
+}
+
+@media (min-width: 960px) {
+  .columns {
+    grid-template-columns: minmax(280px, 360fr) minmax(0, 808fr);
+    align-items: start;
+    gap: 32px;
+  }
+
+  .userCard {
+    padding: 24px;
+    border: 1.5px solid var(--color-border);
+    background: var(--color-surface);
+  }
+
+  .cardTitle {
+    margin-bottom: 14px;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .user {
+    justify-items: start;
+    padding: 0;
+    text-align: left;
+  }
+
+  .avatar {
+    width: 96px;
+    height: 96px;
+    margin-bottom: 8px;
+    font-size: 40px;
+  }
+
+  .name {
+    font-size: 22px;
+  }
+
+  .email {
+    font-size: 14px;
+  }
+
+  .stack {
+    gap: 14px;
+  }
+
+  .toggleRow {
+    font-size: 15px;
+  }
+}

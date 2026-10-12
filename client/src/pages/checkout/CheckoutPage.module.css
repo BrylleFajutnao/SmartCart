@@ -1,0 +1,174 @@
+.columns {
+  display: grid;
+  gap: 16px;
+}
+
+.left {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+}
+
+.fields {
+  display: grid;
+  gap: 12px;
+}
+
+.fieldset {
+  min-width: 0;
+  margin: 0;
+}
+
+.options {
+  display: grid;
+  gap: 12px;
+}
+
+/* Delivery option card: label left, fee right (mobile); stacked with the fee below (desktop). */
+.option {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'head fee'
+    'text fee';
+  align-items: center;
+  gap: 2px 12px;
+  min-height: 62px;
+  padding: 12px 16px;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.option:has(input:focus-visible) {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.selected {
+  border-color: var(--navy);
+  background: var(--color-surface-selected);
+}
+
+:root[data-theme='dark'] .selected {
+  border-color: var(--gold);
+}
+
+.unavailable {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.optionHead {
+  display: flex;
+  grid-area: head;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.optionLabel {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.optionText {
+  grid-area: text;
+  color: #686d7b;
+  font-size: 12px;
+}
+
+:root[data-theme='dark'] .optionText {
+  color: var(--color-text-muted);
+}
+
+.optionFee {
+  grid-area: fee;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.summary {
+  align-self: start;
+}
+
+.error {
+  margin-top: 14px;
+}
+
+.inlineAction {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.cta {
+  margin-top: 16px;
+}
+
+.reserve {
+  margin-top: 12px;
+  color: var(--color-text-faint);
+  font-size: 12px;
+}
+
+@media (min-width: 960px) {
+  .columns {
+    grid-template-columns: minmax(0, 788fr) minmax(300px, 380fr);
+    gap: 32px;
+  }
+
+  .left {
+    gap: 24px;
+  }
+
+  .fields {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 16px;
+  }
+
+  .fields > :not(.half) {
+    grid-column: 1 / -1;
+  }
+
+  .options {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .option {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'head'
+      'text'
+      'fee';
+    align-items: start;
+    gap: 4px;
+    min-height: 97px;
+    padding: 16px 20px;
+  }
+
+  .selected {
+    border-color: #2563eb;
+  }
+
+  .optionLabel {
+    font-size: 16px;
+  }
+
+  .optionText {
+    font-size: 13px;
+  }
+
+  .optionFee {
+    font-size: 15px;
+  }
+}

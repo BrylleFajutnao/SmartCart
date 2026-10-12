@@ -1,0 +1,166 @@
+.columns {
+  display: grid;
+  gap: 16px;
+}
+
+.items {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+}
+
+.list {
+  display: grid;
+  gap: 16px;
+}
+
+/* Mobile: warm card, 72px image, stepper under the name. */
+.item {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 96px;
+  padding: 12px;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-warm);
+}
+
+.image {
+  overflow: hidden;
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-sm);
+}
+
+.info {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.name {
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.name a:hover {
+  text-decoration: underline;
+}
+
+.each {
+  color: #757a87;
+  font-size: 12px;
+}
+
+:root[data-theme='dark'] .each {
+  color: var(--color-text-muted);
+}
+
+.stock {
+  color: var(--color-success);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.short {
+  color: var(--color-danger);
+}
+
+.info > div {
+  margin-top: 2px;
+}
+
+.right {
+  display: grid;
+  justify-items: end;
+  gap: 10px;
+}
+
+.lineTotal {
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.remove {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-danger);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.remove:hover {
+  text-decoration: underline;
+}
+
+.notice {
+  margin: 0;
+}
+
+.summary {
+  align-self: start;
+}
+
+.estimate {
+  margin-top: 12px;
+  color: var(--color-text-faint);
+  font-size: 12px;
+}
+
+.hint {
+  margin-top: 14px;
+}
+
+.checkout {
+  margin-top: 14px;
+}
+
+/* Desktop: white outlined card, 96px image, stepper in its own column. */
+@media (min-width: 960px) {
+  .columns {
+    grid-template-columns: minmax(0, 788fr) minmax(300px, 380fr);
+    gap: 32px;
+  }
+
+  .item {
+    grid-template-columns: 96px minmax(0, 1fr) auto 110px;
+    gap: 20px;
+    min-height: 135px;
+    padding: 18px 20px;
+    border: 1.5px solid var(--color-border);
+    background: var(--color-surface);
+  }
+
+  .image {
+    width: 96px;
+    height: 96px;
+    border-radius: var(--radius-md);
+  }
+
+  .name {
+    font-size: 17px;
+  }
+
+  .each {
+    font-size: 13px;
+  }
+
+  .info {
+    gap: 6px;
+  }
+
+  .lineTotal {
+    font-size: 17px;
+  }
+
+  .remove {
+    font-size: 13px;
+  }
+}

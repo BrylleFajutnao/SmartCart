@@ -1,0 +1,89 @@
+.card {
+  padding: 16px;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.title {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.rows {
+  display: grid;
+  gap: 12px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 17px;
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+.label {
+  color: var(--color-text-muted);
+}
+
+.value {
+  display: flex;
+  justify-content: flex-end;
+  color: var(--color-text);
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.strong {
+  font-weight: 700;
+}
+
+.success {
+  color: var(--color-success);
+  font-weight: 600;
+}
+
+.total .value {
+  color: var(--color-total);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+@media (min-width: 960px) {
+  .card {
+    padding: 24px;
+  }
+
+  .head {
+    margin-bottom: 14px;
+  }
+
+  .title {
+    font-size: 18px;
+  }
+
+  .rows {
+    gap: 14px;
+  }
+
+  .row {
+    font-size: 15px;
+  }
+
+  .total .value {
+    font-size: 24px;
+  }
+}

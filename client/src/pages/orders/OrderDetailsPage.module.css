@@ -1,0 +1,96 @@
+.head {
+  display: grid;
+  justify-items: start;
+  gap: 24px;
+}
+
+/* Mobile shows "Order Details" in the top bar; the order number heading is for screen readers. */
+@media (max-width: 959.98px) {
+  .head {
+    display: block;
+  }
+
+  .title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-text-muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@media (min-width: 960px) {
+  .head {
+    margin-bottom: 24px;
+  }
+
+  .title {
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+}
+
+.backLink:hover {
+  color: var(--color-text);
+}
+
+.columns {
+  display: grid;
+  gap: 16px;
+}
+
+.left,
+.right {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+}
+
+.actions {
+  display: grid;
+  width: 100%;
+  gap: 12px;
+}
+
+.confirm {
+  display: grid;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--color-danger-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.confirm p {
+  font-size: 13px;
+}
+
+.confirmButtons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 960px) {
+  .columns {
+    grid-template-columns: minmax(0, 788fr) minmax(300px, 380fr);
+    gap: 32px;
+  }
+
+  .left,
+  .right {
+    gap: 24px;
+  }
+}
