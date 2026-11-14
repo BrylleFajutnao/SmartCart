@@ -9,7 +9,7 @@ No UI framework: the components in `src/components/ui` follow the Figma styles d
 
 ## Run it
 
-Needs Node.js 22.22.2+ or 24.15+ (React Router 8 and jsdom require it).
+Needs Node.js 24.15+ (Firebase 13, React Router 8 and jsdom require it).
 
 ```bash
 cd client

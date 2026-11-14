@@ -4,7 +4,7 @@ Express 5, MySQL 8 (Knex) and Firebase Admin. Endpoints: [docs/API.md](../docs/A
 
 ## Setup
 
-Needs Node.js 22+ and MySQL 8.0.16+ (8.4 LTS recommended; `docker-compose.yml` runs it).
+Needs Node.js 24.15+ and MySQL 8.0.16+ (8.4 LTS recommended; `docker-compose.yml` runs it).
 
 ```bash
 cd server
