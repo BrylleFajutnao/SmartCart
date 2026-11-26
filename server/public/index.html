@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SmartCart – Login</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: system-ui, sans-serif;
+      background: #f3f4f6;
+    }
+    .card {
+      width: 100%;
+      max-width: 360px;
+      background: #fff;
+      padding: 32px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+    h1 { margin: 0 0 4px; font-size: 24px; }
+    p.sub { margin: 0 0 24px; color: #6b7280; }
+    label { display: block; margin-bottom: 4px; font-size: 14px; }
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 16px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+    button {
+      width: 100%;
+      padding: 11px;
+      border: 0;
+      border-radius: 8px;
+      background: #16a34a;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:disabled { opacity: 0.6; cursor: default; }
+    #message { margin-top: 16px; font-size: 14px; min-height: 20px; }
+    .error { color: #dc2626; }
+    .success { color: #16a34a; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🛒 SmartCart</h1>
+    <p class="sub">Log in to continue</p>
+
+    <form id="loginForm">
+      <label for="email">Email</label>
+      <input id="email" type="email" required autocomplete="email" />
+
+      <label for="password">Password</label>
+      <input id="password" type="password" required autocomplete="current-password" />
+
+      <button id="submitBtn" type="submit">Log in</button>
+    </form>
+
+    <div id="message"></div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+    import { getAuth, signInWithEmailAndPassword } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+
+    const firebaseConfig = {
+      apiKey: 'AIzaSyDrPkqQ6kwGoeOvreqhba5GFH8ohEcung0',
+      authDomain: 'smartcart-9e38f.firebaseapp.com',
+      projectId: 'smartcart-9e38f',
+      appId: '1:77287630555:web:80eb27a0b474e5c7a2cefe',
+    };
+
+    const auth = getAuth(initializeApp(firebaseConfig));
+
+    const form = document.getElementById('loginForm');
+    const message = document.getElementById('message');
+    const btn = document.getElementById('submitBtn');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      message.textContent = '';
+      btn.disabled = true;
+
+      try {
+        const cred = await signInWithEmailAndPassword(
+          auth,
+          document.getElementById('email').value,
+          document.getElementById('password').value
+        );
+        const token = await cred.user.getIdToken();
+        localStorage.setItem('token', token);
+
+        message.className = 'success';
+        message.textContent = 'Logged in as ' + cred.user.email;
+        // window.location.href = '/dashboard.html';
+      } catch (err) {
+        message.className = 'error';
+        message.textContent = err.code === 'auth/invalid-credential'
+          ? 'Wrong email or password'
+          : err.message;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

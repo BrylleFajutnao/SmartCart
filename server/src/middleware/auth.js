@@ -20,33 +20,39 @@ function isTokenError(err) {
  */
 function createRequireAuth(verifyIdToken) {
   return async function requireAuth(req, res, next) {
-    const match = BEARER.exec(req.get('authorization') ?? '');
-    if (!match) {
-      throw new UnauthorizedError('Missing "Authorization: Bearer <Firebase ID token>" header');
-    }
-
-    let decoded;
     try {
-      decoded = await verifyIdToken(match[1]);
+      const match = BEARER.exec(req.get('authorization') ?? '');
+      if (!match) {
+        throw new UnauthorizedError('Missing "Authorization: Bearer <Firebase ID token>" header');
+      }
+
+      let decoded;
+      try {
+        decoded = await verifyIdToken(match[1]);
+      } catch (err) {
+        if (!isTokenError(err)) throw err; // misconfiguration or outage: let it surface as a 500
+        throw new UnauthorizedError('Invalid or expired ID token', { reason: err.code.slice('auth/'.length) });
+      }
+
+      const user = await upsertUserFromFirebase(decoded);
+      if (user.deleted_at) throw new ForbiddenError('This account has been disabled');
+
+      req.auth = decoded;
+      req.user = user;
+      next();
     } catch (err) {
-      if (!isTokenError(err)) throw err; // misconfiguration or outage: let it surface as a 500
-      throw new UnauthorizedError('Invalid or expired ID token', { reason: err.code.slice('auth/'.length) });
+      next(err); // hand every failure to Express's error handler
     }
-
-    const user = await upsertUserFromFirebase(decoded);
-    if (user.deleted_at) throw new ForbiddenError('This account has been disabled');
-
-    req.auth = decoded;
-    req.user = user;
-    next();
   };
 }
 
 /** Use after requireAuth: allow only the given MySQL roles. */
 function requireRole(...roles) {
   return function checkRole(req, res, next) {
-    if (!req.user) throw new UnauthorizedError();
-    if (!roles.includes(req.user.role)) throw new ForbiddenError(`Requires role: ${roles.join(' or ')}`);
+    if (!req.user) return next(new UnauthorizedError());
+    if (!roles.includes(req.user.role)) {
+      return next(new ForbiddenError(`Requires role: ${roles.join(' or ')}`));
+    }
     next();
   };
 }
