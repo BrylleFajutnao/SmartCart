@@ -4,11 +4,35 @@ import { discountPercent } from '../../lib/product'
 import { Icon } from '../Icon'
 import styles from './ProductBits.module.css'
 
-/** Product photo, or the design's placeholder while products have no images. */
+/**
+ * Only needed if your product IDs are NOT 1-14.
+ * Example: { 'p-001': '/images/products/1.jpg' }
+ * Leave it empty if IDs are already 1-14.
+ */
+const IMAGE_BY_ID = {}
+
+/** Product photo, or the design's placeholder when there's no image. */
 export function ProductImage({ product, variant = 'card', className = '' }) {
-  if (product.imageUrl) {
-    return <img src={product.imageUrl} alt={product.name} loading="lazy" className={`${styles.photo} ${className}`} />
+  const [failed, setFailed] = useState(false)
+  const src = product.imageUrl || IMAGE_BY_ID[product.id] || `/images/products/${product.id}.jpg`
+
+  // Reset the error state if the component is reused for a different product.
+  useEffect(() => {
+    setFailed(false)
+  }, [src])
+
+  if (!failed) {
+    return (
+      <img
+        src={src}
+        alt={product.name}
+        loading={variant === 'detail' ? 'eager' : 'lazy'}
+        onError={() => setFailed(true)}
+        className={`${styles.photo} ${className}`}
+      />
+    )
   }
+
   return (
     <div className={`${styles.placeholder} ${styles[`placeholder-${variant}`]} ${className}`} aria-hidden="true">
       {variant === 'line' ? (
