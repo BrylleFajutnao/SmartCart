@@ -147,6 +147,11 @@
 }
 
 /* Desktop: "Top Picks For You" card. */
+/* Price and cart button line up across a row, whatever the name length. */
+.price {
+  margin-top: auto;
+}
+
 @media (min-width: 960px) {
   .card {
     border-radius: 8px;
@@ -190,11 +195,6 @@
     border-radius: 50%;
     background: var(--navy);
     color: var(--gold);
-  }
-
-  /* Price and cart button line up across a row, whatever the name length. */
-  .price {
-    margin-top: auto;
   }
 
   .meta {

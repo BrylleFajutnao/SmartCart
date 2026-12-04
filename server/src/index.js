@@ -1,30 +1,38 @@
-'use strict';
+const path = require('node:path');
+require('dotenv').config({ path: path.join(__dirname, '..', '.env'), quiet: true });
 
-const path = require('path');
-const express = require('express');
-const { initializeApp, cert } = require('firebase-admin/app');
-const { getAuth } = require('firebase-admin/auth');
-const serviceAccount = require('../serviceAccountKey.json');
-const createApiRouter = require('./routes');
-const { createRequireAuth } = require('./middleware/auth');
+const { createApp } = require('./app');
+const { db } = require('./db/knex');
+const { firebaseAuth } = require('./services/firebase');
+const { startReservationSweeper } = require('./services/reservation-sweeper');
 
-initializeApp({ credential: cert(serviceAccount) });
+// Fail at boot, not on the first signed-in request, if Firebase isn't configured.
+firebaseAuth();
+if (process.env.FIREBASE_AUTH_EMULATOR_HOST) {
+  console.warn(`Firebase Auth emulator mode: ID tokens are checked against ${process.env.FIREBASE_AUTH_EMULATOR_HOST}`);
+}
 
-const requireAuth = createRequireAuth((token) => getAuth().verifyIdToken(token));
+const app = createApp();
+const PORT = process.env.PORT || 4000;
 
-const app = express();
-app.use(express.json());
-app.use(express.static(path.join(__dirname, '..', 'public')));
-app.use('/api', createApiRouter({ requireAuth }));
-
-// Turn thrown errors into JSON responses
-app.use((err, req, res, next) => {
-  const status = err.status ?? err.statusCode ?? 500;
-  if (status >= 500) console.error(err);
-  res.status(status).json({
-    error: status >= 500 ? 'Internal server error' : err.message,
-  });
+const server = app.listen(PORT, (err) => {
+  if (err) {
+    console.error(`Could not start on port ${PORT}: ${err.message}`);
+    process.exit(1);
+  }
+  console.log(`Server running on port ${PORT}`);
 });
 
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));
+const stopSweeper = startReservationSweeper();
+
+function shutdown(signal) {
+  console.log(`${signal} received, shutting down`);
+  stopSweeper();
+  server.close(() => {
+    db.destroy().finally(() => process.exit(0));
+  });
+  setTimeout(() => process.exit(1), 10_000).unref();
+}
+
+process.once('SIGINT', shutdown);
+process.once('SIGTERM', shutdown);

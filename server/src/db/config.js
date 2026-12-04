@@ -36,11 +36,17 @@ function buildConfig({ database = process.env.DB_NAME } = {}) {
   if (!database) throw new Error('Missing DB_NAME. Copy server/.env.example to server/.env and fill it in.');
 
   const lockWaitTimeoutSec = positiveIntFromEnv('DB_LOCK_WAIT_TIMEOUT_SEC', 10);
+  const host = process.env.DB_HOST || '127.0.0.1';
+  // MySQL 8's default login (caching_sha2_password) needs the server's RSA key after every MySQL
+  // restart. mysql2 3.26+ won't fetch it over plain TCP. On this machine (local MySQL or Docker's
+  // port mapping) nobody sits in between, so allow it there; elsewhere use TLS (DB_SSL=true).
+  const isLocal = ['127.0.0.1', 'localhost', '::1'].includes(host);
+  const ssl = process.env.DB_SSL === 'true' ? { rejectUnauthorized: true } : undefined;
 
   return {
     client: 'mysql2',
     connection: {
-      host: process.env.DB_HOST || '127.0.0.1',
+      host,
       port: positiveIntFromEnv('DB_PORT', 3306),
       user: process.env.DB_USER,
       password: process.env.DB_PASSWORD,
@@ -48,6 +54,7 @@ function buildConfig({ database = process.env.DB_NAME } = {}) {
       timezone: 'Z', // JS Date <-> DATETIME is always UTC
       supportBigNumbers: true, // BIGINT comes back as a number while it is a safe integer
       typeCast: castTinyIntToBoolean,
+      ...(ssl ? { ssl } : { allowPublicKeyRetrieval: isLocal }),
     },
     pool: {
       min: 0,

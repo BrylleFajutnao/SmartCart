@@ -150,3 +150,6 @@ vite.config.ts.timestamp-*
 
 # Firebase Key
 serviceAccountKey.json
+
+# IDE settings
+.idea/

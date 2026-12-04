@@ -90,7 +90,7 @@ docker compose up -d          # starts MySQL 8.4
 docker compose ps             # wait until STATUS shows "healthy"
 npm install
 npm run db:migrate            # creates the tables
-npm run db:seed               # adds 6 sample products
+npm run db:seed               # adds 14 sample products (the Figma catalog)
 npm run dev                   # API on http://localhost:4000
 ```
 
@@ -111,19 +111,20 @@ In development, Vite forwards `/api` calls to port 4000, so no CORS setup is nee
 
 The app needs Firebase to sign users in. Use one of these:
 
-**A. A real Firebase project**
+**A. The team project (`smartcart-9e38f`)**
 
-1. In the [Firebase console](https://console.firebase.google.com), create a project and enable **Authentication > Sign-in method > Email/Password**.
-2. Add a web app (Project settings > General > Your apps) and copy its config into `client/.env.local`:
+`client/.env.example` and `server/.env.example` already hold its settings, so copying them (as in [Run it locally](#run-it-locally)) is enough. Email/Password sign-in must be enabled in that project (Firebase console > Authentication > Sign-in method); only project members can open its console.
 
-   ```ini
-   VITE_FIREBASE_API_KEY=...
-   VITE_FIREBASE_AUTH_DOMAIN=your-project.firebaseapp.com
-   VITE_FIREBASE_PROJECT_ID=your-project
-   VITE_FIREBASE_APP_ID=...
-   ```
+**Test account:** create one from the command line, no console access needed:
 
-3. In `server/.env`, set `FIREBASE_PROJECT_ID=your-project`.
+```bash
+cd server
+npm run -s dev:token -- --email tester@smartcart.test --password "SmartCart#Test2026" --signup
+```
+
+Then sign in with it at http://localhost:5173/login. To make it an admin, run in MySQL: `UPDATE users SET role = 'admin' WHERE email = 'tester@smartcart.test';` (after its first sign-in).
+
+Optional: put a service account key at `server/serviceAccountKey.json` (Project settings > Service accounts > Generate new private key). The API works without it; never commit it (it is in `.gitignore`).
 
 **B. The local Auth emulator (no account needed)**
 
@@ -249,6 +250,8 @@ The exact request and response shapes are in [client/README.md](client/README.md
 | `/health` shows `"db":"down"` | MySQL is not ready yet (`docker compose ps` should say healthy), or `server/.env` doesn't match it. |
 | Blank page when opening `index.html` | Don't open the file directly. Run `npm run dev` in `client/` and open http://localhost:5173. |
 | Sign-in fails or "auth/invalid-api-key" | Check `client/.env.local`, then restart `npm run dev`. With the emulator, make sure it is running. |
+| `OPERATION_NOT_ALLOWED` when creating an account | Email/Password sign-in is off: enable it in Firebase console > Authentication > Sign-in method. |
+| Can't see the project in the Firebase console | Only members see it. The owner adds you under Project settings > Users and permissions. |
 | API returns 401 for every request | `FIREBASE_PROJECT_ID` in `server/.env` must match the frontend's project. |
 | `npm warn EBADENGINE` | Your Node.js is too old. Install Node 24 LTS. |
 

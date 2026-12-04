@@ -1,5 +1,6 @@
 'use strict';
 
+const path = require('node:path');
 const express = require('express');
 const cors = require('cors');
 const { db } = require('./db/knex');
@@ -42,6 +43,9 @@ function createApp({
       res.status(503).json({ status: 'degraded', db: 'down' });
     }
   });
+
+  // Auth test page: http://localhost:4000/ signs in with Firebase and shows the ID token.
+  app.use(express.static(path.join(__dirname, '..', 'public')));
 
   app.use('/api', createApiRouter({ requireAuth: createRequireAuth(verifyIdToken) }));
 
