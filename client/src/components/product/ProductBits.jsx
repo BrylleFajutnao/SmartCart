@@ -5,29 +5,43 @@ import { Icon } from '../Icon'
 import styles from './ProductBits.module.css'
 
 /**
- * Only needed if your product IDs are NOT 1-14.
- * Example: { 'p-001': '/images/products/1.jpg' }
- * Leave it empty if IDs are already 1-14.
+ * Photos in public/images/products, matched by SKU because product ids differ between the
+ * MySQL seed and mock mode. Products without an entry (or an imageUrl) show the placeholder.
  */
-const IMAGE_BY_ID = {}
+const IMAGE_BY_SKU = {
+  'SC-TOTE-LTD': 1,
+  'SC-BOOK-NOVEL': 2,
+  'SC-NOTE-SET': 3,
+  'SC-BLOCKS-500': 4,
+  'SC-YOGA-MAT': 5,
+  'SC-SERUM-C': 6,
+  'SC-LAMP-DESK': 7,
+  'SC-WATCH-S2': 8,
+  'SC-BOTTLE-750': 9,
+  'SC-BACKPACK': 10,
+  'SC-OVERSHIRT': 11,
+  'SC-SNEAKER-01': 12,
+  'SC-ANC-HEADPHONES': 13,
+  'SC-EARBUDS-01': 14,
+}
+
+const photoFor = (product) =>
+  product.imageUrl || (IMAGE_BY_SKU[product.sku] ? `/images/products/${IMAGE_BY_SKU[product.sku]}.jpg` : null)
 
 /** Product photo, or the design's placeholder when there's no image. */
 export function ProductImage({ product, variant = 'card', className = '' }) {
-  const [failed, setFailed] = useState(false)
-  const src = product.imageUrl || IMAGE_BY_ID[product.id] || `/images/products/${product.id}.jpg`
+  const src = photoFor(product)
+  // Remember which photo failed, so a different product's photo gets its own try.
+  const [failedSrc, setFailedSrc] = useState(null)
+  const failed = failedSrc === src
 
-  // Reset the error state if the component is reused for a different product.
-  useEffect(() => {
-    setFailed(false)
-  }, [src])
-
-  if (!failed) {
+  if (src && !failed) {
     return (
       <img
         src={src}
         alt={product.name}
         loading={variant === 'detail' ? 'eager' : 'lazy'}
-        onError={() => setFailed(true)}
+        onError={() => setFailedSrc(src)}
         className={`${styles.photo} ${className}`}
       />
     )

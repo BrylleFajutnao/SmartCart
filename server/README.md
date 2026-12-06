@@ -12,7 +12,7 @@ cp .env.example .env      # DB passwords, FIREBASE_PROJECT_ID, FIREBASE_WEB_API_
 docker compose up -d      # MySQL 8.4 on DB_PORT (skip if you already run MySQL 8)
 npm install
 npm run db:migrate
-npm run db:seed           # 6 sample products
+npm run db:seed           # 14 sample products (the Figma catalog)
 npm run dev               # http://localhost:4000
 ```
 
