@@ -1,5 +1,6 @@
 import { Link, NavLink, useLocation } from 'react-router'
 import { useCart } from '../../cart/cart-context'
+import logo from '../../assets/smartcartLOGO.png'
 import styles from './DesktopNavbar.module.css'
 
 const linkClass = ({ isActive }) => `${styles.link} ${isActive ? styles.active : ''}`
@@ -14,6 +15,7 @@ export function DesktopNavbar() {
     <header className={`${styles.navbar} only-desktop`}>
       <div className={styles.inner}>
         <Link to="/" className={styles.logo}>
+          <img src={logo} alt="" className={styles.logoImg} />
           Smartcart
         </Link>
         <nav aria-label="Main">

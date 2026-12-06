@@ -5,8 +5,17 @@
 
 .brand {
   color: var(--color-text);
-  font-size: 22px;
+  font-size: 23px;
   font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.brandImg {
+  width: 45px;
+  height: 45px;
+  object-fit: contain;
 }
 
 .title {

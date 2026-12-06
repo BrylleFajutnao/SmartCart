@@ -10,6 +10,7 @@ import { PageLoader } from '../../components/ui/States'
 import { API_MODE } from '../../lib/config'
 import { safeNext } from '../../lib/navigation'
 import styles from './LoginPage.module.css'
+import logo from '../../assets/smartcartLOGO.png'
 
 /**
  * Sign in / create account (flowchart F2, Firebase Auth). The Figma "Login Page" frame is
@@ -68,7 +69,10 @@ export function LoginPage({ mode }) {
   return (
     <Screen title={signup ? 'Create account' : 'Sign in'} titleAs="p" back="/" desktopTitle={false} width="narrow">
       <div className={styles.card}>
-        <p className={styles.brand}>Smartcart</p>
+        <p className={styles.brand}>
+          <img src={logo} alt="" className={styles.brandImg} />
+          Smartcart
+        </p>
         <h1 className={styles.title}>{signup ? 'Create your account' : 'Welcome back'}</h1>
         <p className={styles.sub}>
           {signup ? 'Shop faster and track every order.' : 'Sign in to check out and track your orders.'}

@@ -11,6 +11,13 @@ import { ErrorState, PageLoader } from '../../components/ui/States'
 import { firstName } from '../../orders/format'
 import { CategoryMenu } from './CategoryMenu'
 import { Newsletter } from './Newsletter'
+import logo from '../../assets/smartcartLOGO.png'
+import slideSale from '../../assets/home/slide-sale.jpg'
+import slideExpress from '../../assets/home/slide-express.jpg'
+import slideNew from '../../assets/home/slide-new.jpg'
+import promoDeals from '../../assets/home/promo-deals.jpg'
+import promoWishlist from '../../assets/home/promo-wishlist.jpg'
+import promoTrack from '../../assets/home/promo-track.jpg'
 import styles from './HomePage.module.css'
 
 const SLIDES = [
@@ -21,6 +28,7 @@ const SLIDES = [
     text: 'Electronics, fashion and more, while stocks last.',
     to: '/shop?deals=1',
     badge: true,
+    image: slideSale,
   },
   {
     id: 'express',
@@ -28,6 +36,7 @@ const SLIDES = [
     title: 'Get it within 24 hours',
     text: 'Choose Express at checkout and your order jumps the queue.',
     to: '/shop',
+    image: slideExpress,
   },
   {
     id: 'new',
@@ -35,13 +44,14 @@ const SLIDES = [
     title: 'Fresh picks every week',
     text: 'Gadgets, home and beauty favourites, just in.',
     to: '/shop',
+    image: slideNew,
   },
 ]
 
 const PROMOS = [
-  { id: 'deals', title: 'Deals of the week', text: 'Marked-down favourites', to: '/shop?deals=1' },
-  { id: 'wishlist', title: 'Your wishlist', text: 'Everything you saved with ♥', to: '/shop?wishlist=1' },
-  { id: 'track', title: 'Track your orders', text: 'See where each order is', to: '/orders' },
+  { id: 'deals', title: 'Deals of the week', text: 'Marked-down favourites', to: '/shop?deals=1', image: promoDeals},
+  { id: 'wishlist', title: 'Your wishlist', text: 'Everything you saved with ♥', to: '/shop?wishlist=1', image: promoWishlist},
+  { id: 'track', title: 'Track your orders', text: 'See where each order is', to: '/orders', image: promoTrack },
 ]
 
 function SearchForm({ className, inputClassName, buttonClassName, placeholder, iconSize }) {
@@ -92,7 +102,9 @@ function slidesFor(variant) {
   return SLIDES.map((slide) => ({
     id: slide.id,
     content: (
-      <div className={`${styles.slide} ${styles[`slide-${variant}`]}`}>
+        <div className={`${styles.slide} ${styles[`slide-${variant}`]}`}
+          style={variant === 'desktop' ? { backgroundImage: `linear-gradient(rgb(0 0 0 / 0.45), rgb(0 0 0 / 0.45)), url(${slide.image})` } : undefined}
+        >
         <div className={styles.slideText}>
           <p className={styles.eyebrow}>{slide.eyebrow}</p>
           <h2 className={styles.slideTitle}>{slide.title}</h2>
@@ -197,9 +209,12 @@ export function HomePage() {
         <div className={styles.dContainer}>
           <header className={styles.dHeader}>
             <Link to="/" className={styles.dLogo} aria-label="Smartcart home">
-              SMART
-              <br />
-              CART
+              <img src={logo} alt="" className={styles.dLogoImg} />
+              <span>
+                SMART
+                <br />
+                CART
+              </span>
             </Link>
             <SearchForm
               className={styles.dSearch}
@@ -294,7 +309,11 @@ export function HomePage() {
           <ul className={styles.dPromos}>
             {PROMOS.map((promo) => (
               <li key={promo.id}>
-                <Link to={promo.to} className={styles.dPromo}>
+                  <Link
+                    to={promo.to}
+                    className={styles.dPromo}
+                    style={{ backgroundImage: `linear-gradient(rgb(0 0 0 / 0.45), rgb(0 0 0 / 0.45)), url(${promo.image})` }}
+                  >
                   <span className={styles.dPromoTitle}>{promo.title}</span>
                   <span className={styles.dPromoText}>{promo.text}</span>
                 </Link>

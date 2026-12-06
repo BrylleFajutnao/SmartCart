@@ -284,11 +284,22 @@
 }
 
 .dLogo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   color: var(--color-text);
-  font-size: 30px;
-  font-weight: 700;
+  font-size: 32px;
+  font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.01em;
+  font-family: 'Acme', sans-serif;
+  margin-left: -5%;
+}
+
+.dLogoImg {
+  width: 94px;
+  height: 94px;
+  object-fit: contain;
 }
 
 .dSearch {
@@ -438,6 +449,9 @@
   padding: 64px 64px 56px;
   background: var(--slate);
   color: #ffffff;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 .slide-desktop .slideText {
@@ -615,6 +629,9 @@
   background: var(--slate);
   color: #ffffff;
   transition: filter 0.15s ease;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 .dPromo:hover {
